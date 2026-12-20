@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: tickets
+      POSTGRES_PASSWORD: tickets
+      POSTGRES_DB: tickets
+    # 5433 on the host because 5432 is often taken by a locally installed Postgres.
+    ports:
+      - "5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      # These run in name order, and only when db-data is empty (the first start).
+      - ./backend/db/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql:ro
+      - ./backend/db/seed.sql:/docker-entrypoint-initdb.d/2-seed.sql:ro
+      - ./backend/db/create-test-db.sql:/docker-entrypoint-initdb.d/3-create-test-db.sql:ro
+
+volumes:
+  db-data:

@@ -1,0 +1,64 @@
+.my-tickets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.my-tickets .page-intro {
+  margin-bottom: 0;
+}
+
+.my-tickets-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.my-tickets-section h2 {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.my-tickets-held {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: var(--space-4);
+}
+
+.my-tickets-loading,
+.my-tickets-empty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-muted);
+}
+
+.my-tickets-empty {
+  flex-direction: column;
+  text-align: center;
+  background: var(--color-surface);
+}
+
+.my-tickets-empty h2 {
+  font-size: var(--text-lg);
+  color: var(--color-text);
+}
+
+.my-tickets-none {
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+}
+
+.my-tickets-retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

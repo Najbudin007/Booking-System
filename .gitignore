@@ -1,0 +1,26 @@
+# Dependencies and build output, for both backend/ and frontend/
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Local environment files
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Personal working files, not part of the submission
+CLAUDE.md
+PLAN.md
+BRIEF.md
+interview-notes/
+.claude/
